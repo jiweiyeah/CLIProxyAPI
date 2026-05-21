@@ -469,6 +469,8 @@ func (h *Handler) PatchOpenAICompat(c *gin.Context) {
 		APIKeyEntries *[]config.OpenAICompatibilityAPIKey `json:"api-key-entries"`
 		Models        *[]config.OpenAICompatibilityModel  `json:"models"`
 		Headers       *map[string]string                  `json:"headers"`
+		// [local/custom] Toggle max_tokens -> max_completion_tokens rewriting per provider.
+		UseMaxCompletionTokens *bool `json:"use-max-completion-tokens"`
 	}
 	var body struct {
 		Name  *string            `json:"name"`
@@ -528,6 +530,10 @@ func (h *Handler) PatchOpenAICompat(c *gin.Context) {
 	}
 	if body.Value.Headers != nil {
 		entry.Headers = config.NormalizeHeaders(*body.Value.Headers)
+	}
+	// [local/custom] Apply max_tokens -> max_completion_tokens toggle.
+	if body.Value.UseMaxCompletionTokens != nil {
+		entry.UseMaxCompletionTokens = *body.Value.UseMaxCompletionTokens
 	}
 	normalizeOpenAICompatibilityEntry(&entry)
 	h.cfg.OpenAICompatibility[targetIndex] = entry

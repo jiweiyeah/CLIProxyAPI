@@ -247,6 +247,10 @@ nonstream-keepalive-interval: 0
 #     prefix: "test" # optional: require calls like "test/kimi-k2" to target this provider's credentials
 #     base-url: "https://openrouter.ai/api/v1" # The base URL of the provider.
 #     disable-cooling: false # optional: per-provider override for auth/model cooldown scheduling
+#     use-max-completion-tokens: false # optional: rewrite the OpenAI "max_tokens" field to
+#                                      # "max_completion_tokens" before sending upstream. Enable
+#                                      # for providers that reject "max_tokens" (e.g. OpenAI
+#                                      # o1/o3/gpt-5 family, some third-party gateways).
 #     headers:
 #       X-Custom-Header: "custom-value"
 #     api-key-entries:

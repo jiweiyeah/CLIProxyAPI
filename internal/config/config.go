@@ -565,6 +565,11 @@ type OpenAICompatibility struct {
 
 	// DisableCooling disables auth/model cooldown scheduling for this provider when true.
 	DisableCooling bool `yaml:"disable-cooling,omitempty" json:"disable-cooling,omitempty"`
+
+	// [local/custom] UseMaxCompletionTokens rewrites the OpenAI "max_tokens" field to
+	// "max_completion_tokens" before sending the request upstream. Use this for providers
+	// (e.g. OpenAI o1/o3/gpt-5 family, some third-party gateways) that reject "max_tokens".
+	UseMaxCompletionTokens bool `yaml:"use-max-completion-tokens,omitempty" json:"use-max-completion-tokens,omitempty"`
 }
 
 // OpenAICompatibilityAPIKey represents an API key configuration with optional proxy setting.
